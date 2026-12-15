@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kyoninka-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKyoninka",
+  "ontologySha256": "4e003bd3265eb60065a746db49a2c4dd31b30c5ffdd4e881c3f2482f528dc217",
+  "ontologyMetadataSha256": "178db8a9dcd94cd03119b5bc22a1e4425fd915595361f7b2ff014b6e2a74ba74",
+  "sdkTreeSha256": "9fc8e677323d679eed7eaf6700a5275eeaaaf7658b29dbbae9aa8bebdca0de5e",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "1acbe3e8460e9e566c6083d979d05d3bde107de312128d958349702952e38349"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1433a0c5a634b0a71eb68c52f6800e6e82b83b3e18d945493496170345823d04"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8cb08bcba92956672e3829f6cc1d1af2c168238ce19de17c7ed1e5e14a8a77d9"
+    },
+    {
+      "path": "sdk/ontology/actions/activateSafetyGovernor.ts",
+      "sha256": "18bf4fc2a7f76eae23d0ab9f3e2f191ec6bea608772ff5769692621eb7343251"
+    },
+    {
+      "path": "sdk/ontology/actions/approveDeploymentProcedure.ts",
+      "sha256": "cf9e455ebed2a59f50da6498e9de7f7627c99fe383aa8acc5ca9bad7e63f85f0"
+    },
+    {
+      "path": "sdk/ontology/actions/issuePermit.ts",
+      "sha256": "e9cdde1389f8be763f5d7a32ac8134951e5a5cc6fecd7e56bbc066ba773dcd71"
+    },
+    {
+      "path": "sdk/ontology/actions/publishTransparencyRecord.ts",
+      "sha256": "1408c1438573f6e5a42a2f93cbb4fdf8d4ec2783ab02b12994f52d9b0fa474c7"
+    },
+    {
+      "path": "sdk/ontology/actions/submitStatutoryFiling.ts",
+      "sha256": "7b16376194945d775b4820973daf743062935b69688d18d124f12b94391a5264"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "4ab513ad2a712e3aae1d295b3f2cd926fcf547f5fe315a2ff016727bc56b14a3"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "84d41c33641a0f79b0bb4f4d269057264e28c541167a19647c93ab6cbdaa4110"
+    },
+    {
+      "path": "sdk/ontology/objects/DeploymentProcedure.ts",
+      "sha256": "0fd475b7764b624f89f9ce6395a6493a080c92a46d158f2cf0b0b2a1dd591830"
+    },
+    {
+      "path": "sdk/ontology/objects/KyoninkaPermit.ts",
+      "sha256": "55377e64942739a8f05ff3d93705081e0cbbd13f5f06bf0c57c007fd4468f2ba"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotaxiOrganism.ts",
+      "sha256": "3015e1a116db8a37d7f8b0367c5516826a194b7e7c681b05380dffd8e679bcca"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyGovernor.ts",
+      "sha256": "6e5da5d7d4b68fc30ed0674581fcce45fa73e3569108534a920264ce5d280759"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPublication.ts",
+      "sha256": "52261cce615425da3e9b53370b2ef041076efbca0f80101fd5a723b3acdd4fa6"
+    },
+    {
+      "path": "sdk/ontology/objects/StatutoryFiling.ts",
+      "sha256": "e4bb4249efd80e25a4dca69c1d16ea49a86176d6bc60722cf93792a01575af34"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
