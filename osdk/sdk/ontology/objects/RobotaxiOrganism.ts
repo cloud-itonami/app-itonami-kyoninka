@@ -3,8 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KyoninkaPermit } from './KyoninkaPermit.js';
 import type { SafetyGovernor } from './SafetyGovernor.js';
-import type { DeploymentProcedure } from './DeploymentProcedure.js';
 import type { SocialPublication } from './SocialPublication.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,38 +21,48 @@ import type {
 
 export namespace RobotaxiOrganism {
   export type PropertyKeys =
+    | 'activationTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deploymentPhase'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fleetCapacity'
     | 'governanceStatus'
-    | 'governorId'
-    | 'isActive'
-    | 'organismName'
+    | 'jurisdictionCode'
+    | 'ontologyVerificationState'
+    | 'operatingRegion'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicableProcedure: $SingleLinkAccessor<DeploymentProcedure>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly heldPermits: KyoninkaPermit.ObjectSet;
-    readonly overseeingGovernor: $SingleLinkAccessor<SafetyGovernor>;
+    readonly monitoringGovernor: $SingleLinkAccessor<SafetyGovernor>;
     readonly publishedRecords: SocialPublication.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'ActivationTimestamp'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly activationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeploymentPhase'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly deploymentPhase: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -73,27 +84,39 @@ export namespace RobotaxiOrganism {
     /**
      *   property status: active
      *
+     *   display name: 'FleetCapacity'
+     */
+    readonly fleetCapacity: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'JurisdictionCode'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly jurisdictionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrganismName'
+     *   display name: 'OperatingRegion'
      */
-    readonly organismName: $PropType['string'] | undefined;
+    readonly operatingRegion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -136,7 +159,7 @@ export interface RobotaxiOrganism extends $ObjectTypeDefinition {
     strictProps: RobotaxiOrganism.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RobotaxiOrganism';
-    description: 'The artificial organism representing the robotaxi service entity that holds and exercises permits.';
+    description: 'A driverless-taxi service entity that holds and manages the legal right to carry passengers on public roads.';
     displayName: 'Robotaxi Organism';
     icon: {
       type: 'blueprint';
@@ -145,16 +168,17 @@ export interface RobotaxiOrganism extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableProcedure: $ObjectMetadata.Link<DeploymentProcedure, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       heldPermits: $ObjectMetadata.Link<KyoninkaPermit, true>;
-      overseeingGovernor: $ObjectMetadata.Link<SafetyGovernor, false>;
+      monitoringGovernor: $ObjectMetadata.Link<SafetyGovernor, false>;
       publishedRecords: $ObjectMetadata.Link<SocialPublication, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,15 +187,21 @@ export interface RobotaxiOrganism extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'ActivationTimestamp'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      activationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeploymentPhase'
+       *   display name: 'CanonicalTargetId'
        */
-      deploymentPhase: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,27 +223,39 @@ export interface RobotaxiOrganism extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FleetCapacity'
+       */
+      fleetCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'JurisdictionCode'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrganismName'
+       *   display name: 'OperatingRegion'
        */
-      organismName: $PropertyDef<'string', 'nullable', 'single'>;
+      operatingRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

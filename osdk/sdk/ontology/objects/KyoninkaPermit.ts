@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RobotaxiOrganism } from './RobotaxiOrganism.js';
-import type { StatutoryFiling } from './StatutoryFiling.js';
+import type { DeploymentProcedure } from './DeploymentProcedure.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +18,34 @@ import type {
 
 export namespace KyoninkaPermit {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'expiresAt'
     | 'governanceStatus'
-    | 'isActive'
-    | 'issuedAt'
     | 'issuingAuthority'
-    | 'jurisdiction'
-    | 'permitCode'
+    | 'ontologyVerificationState'
+    | 'permitNumber'
+    | 'repositoryAnchorId'
+    | 'status'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'validFrom'
+    | 'validUntil';
 
   export interface Links {
     readonly holdingOrganism: $SingleLinkAccessor<RobotaxiOrganism>;
-    readonly requiredFilings: StatutoryFiling.ObjectSet;
+    readonly requiredProcedures: DeploymentProcedure.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,27 +73,9 @@ export namespace KyoninkaPermit {
     /**
      *   property status: active
      *
-     *   display name: 'ExpiresAt'
-     */
-    readonly expiresAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsActive'
-     */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IssuedAt'
-     */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +85,27 @@ export namespace KyoninkaPermit {
     /**
      *   property status: active
      *
-     *   display name: 'Jurisdiction'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdiction: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitCode'
+     *   display name: 'PermitNumber'
      */
-    readonly permitCode: $PropType['string'] | undefined;
+    readonly permitNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,6 +118,18 @@ export namespace KyoninkaPermit {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidFrom'
+     */
+    readonly validFrom: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidUntil'
+     */
+    readonly validUntil: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +160,7 @@ export interface KyoninkaPermit extends $ObjectTypeDefinition {
     strictProps: KyoninkaPermit.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KyoninkaPermit';
-    description: 'A cross-jurisdiction permit or licence that the robotaxi service must hold before legal operation.';
+    description: 'A statutory permit or licence authorizing a robotaxi organism to operate in a specific jurisdiction.';
     displayName: 'Kyoninka Permit';
     icon: {
       type: 'blueprint';
@@ -155,19 +169,25 @@ export interface KyoninkaPermit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       holdingOrganism: $ObjectMetadata.Link<RobotaxiOrganism, false>;
-      requiredFilings: $ObjectMetadata.Link<StatutoryFiling, true>;
+      requiredProcedures: $ObjectMetadata.Link<DeploymentProcedure, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,27 +215,9 @@ export interface KyoninkaPermit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpiresAt'
-       */
-      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsActive'
-       */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IssuedAt'
-       */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +227,27 @@ export interface KyoninkaPermit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Jurisdiction'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitCode'
+       *   display name: 'PermitNumber'
        */
-      permitCode: $PropertyDef<'string', 'nullable', 'single'>;
+      permitNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,6 +260,18 @@ export interface KyoninkaPermit extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidFrom'
+       */
+      validFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidUntil'
+       */
+      validUntil: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.KyoninkaPermit';
     status: 'ACTIVE';

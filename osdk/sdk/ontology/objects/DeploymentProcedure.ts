@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RobotaxiOrganism } from './RobotaxiOrganism.js';
+import type { KyoninkaPermit } from './KyoninkaPermit.js';
+import type { StatutoryFiling } from './StatutoryFiling.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,39 @@ import type {
 
 export namespace DeploymentProcedure {
   export type PropertyKeys =
+    | 'approvalRequired'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'estimatedDurationHours'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'lastExecutedAt'
-    | 'procedureName'
+    | 'ontologyVerificationState'
+    | 'procedureVersion'
+    | 'repositoryAnchorId'
     | 'requiredPermits'
-    | 'targetPhase'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly targetedOrganisms: RobotaxiOrganism.ObjectSet;
+    readonly requiringPermit: $SingleLinkAccessor<KyoninkaPermit>;
+    readonly supportingFilings: StatutoryFiling.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovalRequired'
+     */
+    readonly approvalRequired: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,6 +72,12 @@ export namespace DeploymentProcedure {
     /**
      *   property status: active
      *
+     *   display name: 'EstimatedDurationHours'
+     */
+    readonly estimatedDurationHours: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -68,33 +90,27 @@ export namespace DeploymentProcedure {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastExecutedAt'
+     *   display name: 'ProcedureVersion'
      */
-    readonly lastExecutedAt: $PropType['timestamp'] | undefined;
+    readonly procedureVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcedureName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly procedureName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RequiredPermits'
      */
     readonly requiredPermits: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TargetPhase'
-     */
-    readonly targetPhase: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +153,7 @@ export interface DeploymentProcedure extends $ObjectTypeDefinition {
     strictProps: DeploymentProcedure.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DeploymentProcedure';
-    description: 'A governed procedure defining the steps required to deploy or transition the robotaxi organism.';
+    description: 'A structured procedure defining the steps and conditions required to deploy a robotaxi organism in a jurisdiction.';
     displayName: 'Deployment Procedure';
     icon: {
       type: 'blueprint';
@@ -146,18 +162,31 @@ export interface DeploymentProcedure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      targetedOrganisms: $ObjectMetadata.Link<RobotaxiOrganism, true>;
+      requiringPermit: $ObjectMetadata.Link<KyoninkaPermit, false>;
+      supportingFilings: $ObjectMetadata.Link<StatutoryFiling, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovalRequired'
+       */
+      approvalRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +208,12 @@ export interface DeploymentProcedure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EstimatedDurationHours'
+       */
+      estimatedDurationHours: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -191,33 +226,27 @@ export interface DeploymentProcedure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastExecutedAt'
+       *   display name: 'ProcedureVersion'
        */
-      lastExecutedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      procedureVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcedureName'
+       *   display name: 'RepositoryAnchorId'
        */
-      procedureName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RequiredPermits'
        */
       requiredPermits: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TargetPhase'
-       */
-      targetPhase: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

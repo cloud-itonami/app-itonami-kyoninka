@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KyoninkaPermit } from './KyoninkaPermit.js';
+import type { DeploymentProcedure } from './DeploymentProcedure.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,45 @@ import type {
 
 export namespace StatutoryFiling {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'documentCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'filingDigest'
     | 'filingType'
     | 'governanceStatus'
-    | 'relatedPermitId'
-    | 'reviewerNotes'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'reviewStatus'
-    | 'submittedAt'
+    | 'submissionTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly relatedPermit: $SingleLinkAccessor<KyoninkaPermit>;
+    readonly supportedProcedure: $SingleLinkAccessor<DeploymentProcedure>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DocumentCount'
+     */
+    readonly documentCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +77,12 @@ export namespace StatutoryFiling {
     /**
      *   property status: active
      *
+     *   display name: 'FilingDigest'
+     */
+    readonly filingDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'FilingType'
      */
     readonly filingType: $PropType['string'] | undefined;
@@ -74,15 +95,15 @@ export namespace StatutoryFiling {
     /**
      *   property status: active
      *
-     *   display name: 'RelatedPermitId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly relatedPermitId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerNotes'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewerNotes: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +113,9 @@ export namespace StatutoryFiling {
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'SubmissionTimestamp'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly submissionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface StatutoryFiling extends $ObjectTypeDefinition {
     strictProps: StatutoryFiling.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StatutoryFiling';
-    description: 'A regulatory filing or submission required as part of the permit lifecycle.';
+    description: 'A formal regulatory filing submitted to a government authority as part of the permit or deployment process.';
     displayName: 'Statutory Filing';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface StatutoryFiling extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      relatedPermit: $ObjectMetadata.Link<KyoninkaPermit, false>;
+      supportedProcedure: $ObjectMetadata.Link<DeploymentProcedure, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,21 @@ export interface StatutoryFiling extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DocumentCount'
+       */
+      documentCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +218,12 @@ export interface StatutoryFiling extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FilingDigest'
+       */
+      filingDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'FilingType'
        */
       filingType: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,15 +236,15 @@ export interface StatutoryFiling extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RelatedPermitId'
+       *   display name: 'OntologyVerificationState'
        */
-      relatedPermitId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerNotes'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewerNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +254,9 @@ export interface StatutoryFiling extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'SubmissionTimestamp'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      submissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

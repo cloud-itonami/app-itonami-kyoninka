@@ -17,30 +17,39 @@ import type {
 
 export namespace SocialPublication {
   export type PropertyKeys =
-    | 'contentHash'
+    | 'audienceScope'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublic'
+    | 'ontologyVerificationState'
     | 'publicationUri'
-    | 'publishedAt'
-    | 'relatedOrganismId'
+    | 'publishedTimestamp'
+    | 'repositoryAnchorId'
+    | 'transparencyLevel'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verified';
 
   export interface Links {
-    readonly publishingOrganism: $SingleLinkAccessor<RobotaxiOrganism>;
+    readonly disclosingOrganism: $SingleLinkAccessor<RobotaxiOrganism>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContentHash'
+     *   display name: 'AudienceScope'
      */
-    readonly contentHash: $PropType['string'] | undefined;
+    readonly audienceScope: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +83,9 @@ export namespace SocialPublication {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublic'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublic: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +95,21 @@ export namespace SocialPublication {
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'PublishedTimestamp'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly publishedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelatedOrganismId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly relatedOrganismId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransparencyLevel'
+     */
+    readonly transparencyLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +122,12 @@ export namespace SocialPublication {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Verified'
+     */
+    readonly verified: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface SocialPublication extends $ObjectTypeDefinition {
     strictProps: SocialPublication.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialPublication';
-    description: 'An AT Protocol publication (post, feed entry) surfaced by the kyoninka organism for public transparency.';
+    description: 'A transparency record published via the AT Protocol to disclose operational status and compliance posture.';
     displayName: 'Social Publication';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface SocialPublication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      publishingOrganism: $ObjectMetadata.Link<RobotaxiOrganism, false>;
+      disclosingOrganism: $ObjectMetadata.Link<RobotaxiOrganism, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,15 @@ export interface SocialPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContentHash'
+       *   display name: 'AudienceScope'
        */
-      contentHash: $PropertyDef<'string', 'nullable', 'single'>;
+      audienceScope: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +224,9 @@ export interface SocialPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublic'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +236,21 @@ export interface SocialPublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'PublishedTimestamp'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      publishedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelatedOrganismId'
+       *   display name: 'RepositoryAnchorId'
        */
-      relatedOrganismId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransparencyLevel'
+       */
+      transparencyLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +263,12 @@ export interface SocialPublication extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Verified'
+       */
+      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.SocialPublication';
     status: 'ACTIVE';
