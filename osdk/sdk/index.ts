@@ -12,7 +12,9 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   DeploymentProcedure,
+  RepositoryAnchor,
   KyoninkaPermit,
+  SekaiShushuDomain,
   RobotaxiOrganism,
   SafetyGovernor,
   SocialPublication,

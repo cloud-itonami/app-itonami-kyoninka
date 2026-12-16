@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-safety-governor": {
       "apiName": "activate-safety-governor",
-      "description": "Activate or re-activate the SafetyGovernor to begin enforcing statutory conditions on the organism.",
+      "description": "Activate real-time safety monitoring for a robotaxi organism with configured intervention thresholds.",
       "displayName": "Activate Safety Governor",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "complianceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ComplianceScore",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,15 +44,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "enforcedRules": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EnforcedRules",
           "required": true,
           "typeClasses": []
         },
@@ -109,40 +118,58 @@
             }
           }
         },
-        "governorName": {
+        "governorLevel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GovernorName",
+          "displayName": "GovernorLevel",
           "required": true,
           "typeClasses": []
         },
-        "isEnforcing": {
+        "interventionThreshold": {
           "dataType": {
-            "type": "boolean"
+            "type": "double"
           },
           "description": "",
-          "displayName": "IsEnforcing",
-          "required": false,
+          "displayName": "InterventionThreshold",
+          "required": true,
           "typeClasses": []
         },
-        "jurisdictionScope": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "JurisdictionScope",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastAuditAt": {
+        "lastAssessmentTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastAuditAt",
+          "displayName": "LastAssessmentTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "monitoringEnabled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "MonitoringEnabled",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +196,7 @@
     },
     "approve-deployment-procedure": {
       "apiName": "approve-deployment-procedure",
-      "description": "Approve a deployment procedure for execution, verifying all required permits are active.",
+      "description": "Approve a deployment procedure for execution, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode.",
       "displayName": "Approve Deployment Procedure",
       "operations": [
         {
@@ -178,6 +205,24 @@
         }
       ],
       "parameters": {
+        "approvalRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ApprovalRequired",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -202,6 +247,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedDurationHours": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EstimatedDurationHours",
           "required": true,
           "typeClasses": []
         },
@@ -267,31 +321,31 @@
             }
           }
         },
-        "isApproved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsApproved",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastExecutedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastExecutedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "procedureName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProcedureName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "procedureVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProcedureVersion",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "requiredPermits": {
@@ -300,15 +354,6 @@
           },
           "description": "",
           "displayName": "RequiredPermits",
-          "required": true,
-          "typeClasses": []
-        },
-        "targetPhase": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetPhase",
           "required": true,
           "typeClasses": []
         },
@@ -336,7 +381,7 @@
     },
     "issue-permit": {
       "apiName": "issue-permit",
-      "description": "Issue a new cross-jurisdiction permit for the robotaxi organism, recording the issuing authority and validity period.",
+      "description": "Issue a new statutory permit for a robotaxi organism, validating all prerequisite filings and safety conditions.",
       "displayName": "Issue Permit",
       "operations": [
         {
@@ -345,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -399,15 +453,6 @@
             }
           }
         },
-        "expiresAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExpiresAt",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -443,49 +488,49 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "issuedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "IssuedAt",
-          "required": true,
-          "typeClasses": []
-        },
         "issuingAuthority": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "IssuingAuthority",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "jurisdiction": {
+        "permitNumber": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Jurisdiction",
+          "displayName": "PermitNumber",
           "required": true,
           "typeClasses": []
         },
-        "permitCode": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PermitCode",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,6 +539,24 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validFrom": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ValidFrom",
+          "required": true,
+          "typeClasses": []
+        },
+        "validUntil": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ValidUntil",
           "required": false,
           "typeClasses": []
         },
@@ -512,7 +575,7 @@
     },
     "publish-transparency-record": {
       "apiName": "publish-transparency-record",
-      "description": "Publish a transparency record via the AT Protocol surface, linking it to the robotaxi organism.",
+      "description": "Publish a transparency record via the AT Protocol to disclose operational and compliance status.",
       "displayName": "Publish Transparency Record",
       "operations": [
         {
@@ -521,13 +584,22 @@
         }
       ],
       "parameters": {
-        "contentHash": {
+        "audienceScope": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentHash",
-          "required": true,
+          "displayName": "AudienceScope",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -619,12 +691,12 @@
             }
           }
         },
-        "isPublic": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsPublic",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -637,22 +709,31 @@
           "required": true,
           "typeClasses": []
         },
-        "publishedAt": {
+        "publishedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PublishedAt",
+          "displayName": "PublishedTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "relatedOrganismId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RelatedOrganismId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "transparencyLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TransparencyLevel",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -672,6 +753,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "verified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Verified",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.publish-transparency-record",
@@ -679,7 +769,7 @@
     },
     "submit-statutory-filing": {
       "apiName": "submit-statutory-filing",
-      "description": "Submit a regulatory filing against an existing permit, initiating the review process.",
+      "description": "Submit a regulatory filing to the appropriate government authority with supporting documentation.",
       "displayName": "Submit Statutory Filing",
       "operations": [
         {
@@ -688,6 +778,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -695,6 +794,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "documentCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DocumentCount",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -741,6 +849,15 @@
               }
             }
           }
+        },
+        "filingDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FilingDigest",
+          "required": false,
+          "typeClasses": []
         },
         "filingType": {
           "dataType": {
@@ -786,12 +903,21 @@
             }
           }
         },
-        "relatedPermitId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RelatedPermitId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -804,21 +930,12 @@
           "required": true,
           "typeClasses": []
         },
-        "reviewerNotes": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReviewerNotes",
-          "required": false,
-          "typeClasses": []
-        },
-        "submittedAt": {
+        "submissionTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SubmittedAt",
+          "displayName": "SubmissionTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -847,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kyoninka under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DeploymentProcedure": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,11 +1075,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "targetedOrganisms",
+          "apiName": "requiringPermit",
+          "cardinality": "ONE",
+          "displayName": "requiringPermit",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KyoninkaPermit.requires-procedure.DeploymentProcedure",
+          "objectTypeApiName": "KyoninkaPermit",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "supportingFilings",
           "cardinality": "MANY",
-          "displayName": "targetedOrganisms",
-          "linkTypeRid": "ri.DeploymentProcedure.procedure-targets-organism.RobotaxiOrganism",
-          "objectTypeApiName": "RobotaxiOrganism",
+          "displayName": "supportingFilings",
+          "linkTypeRid": "ri.DeploymentProcedure.supports-filing.StatutoryFiling",
+          "objectTypeApiName": "StatutoryFiling",
           "status": "ACTIVE"
         }
       ],
@@ -978,7 +1096,7 @@
         "aliases": [],
         "apiName": "DeploymentProcedure",
         "datasources": [],
-        "description": "A governed procedure defining the steps required to deploy or transition the robotaxi organism.",
+        "description": "A structured procedure defining the steps and conditions required to deploy a robotaxi organism in a jurisdiction.",
         "displayName": "Deployment Procedure",
         "icon": {
           "color": "#2D72D2",
@@ -988,6 +1106,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "approvalRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ApprovalRequired",
+            "rid": "ri.DeploymentProcedure.approvalRequired",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DeploymentProcedure.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1024,6 +1166,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "estimatedDurationHours": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EstimatedDurationHours",
+            "rid": "ri.DeploymentProcedure.estimatedDurationHours",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1048,36 +1202,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsApproved",
-            "rid": "ri.DeploymentProcedure.isApproved",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastExecutedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastExecutedAt",
-            "rid": "ri.DeploymentProcedure.lastExecutedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "procedureName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProcedureName",
-            "rid": "ri.DeploymentProcedure.procedureName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DeploymentProcedure.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "procedureVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProcedureVersion",
+            "rid": "ri.DeploymentProcedure.procedureVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DeploymentProcedure.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1090,18 +1244,6 @@
             },
             "displayName": "RequiredPermits",
             "rid": "ri.DeploymentProcedure.requiredPermits",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetPhase": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TargetPhase",
-            "rid": "ri.DeploymentProcedure.targetPhase",
             "status": {
               "type": "active"
             },
@@ -1142,7 +1284,7 @@
     "KyoninkaPermit": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1155,16 +1297,16 @@
           "cardinality": "ONE",
           "displayName": "holdingOrganism",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RobotaxiOrganism.organism-holds-permit.KyoninkaPermit",
+          "linkTypeRid": "ri.RobotaxiOrganism.holds-permit.KyoninkaPermit",
           "objectTypeApiName": "RobotaxiOrganism",
           "status": "ACTIVE"
         },
         {
-          "apiName": "requiredFilings",
+          "apiName": "requiredProcedures",
           "cardinality": "MANY",
-          "displayName": "requiredFilings",
-          "linkTypeRid": "ri.KyoninkaPermit.permit-requires-filing.StatutoryFiling",
-          "objectTypeApiName": "StatutoryFiling",
+          "displayName": "requiredProcedures",
+          "linkTypeRid": "ri.KyoninkaPermit.requires-procedure.DeploymentProcedure",
+          "objectTypeApiName": "DeploymentProcedure",
           "status": "ACTIVE"
         }
       ],
@@ -1172,7 +1314,7 @@
         "aliases": [],
         "apiName": "KyoninkaPermit",
         "datasources": [],
-        "description": "A cross-jurisdiction permit or licence that the robotaxi service must hold before legal operation.",
+        "description": "A statutory permit or licence authorizing a robotaxi organism to operate in a specific jurisdiction.",
         "displayName": "Kyoninka Permit",
         "icon": {
           "color": "#2D72D2",
@@ -1182,6 +1324,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KyoninkaPermit.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1230,48 +1384,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expiresAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExpiresAt",
-            "rid": "ri.KyoninkaPermit.expiresAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.KyoninkaPermit.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.KyoninkaPermit.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "issuedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "IssuedAt",
-            "rid": "ri.KyoninkaPermit.issuedAt",
             "status": {
               "type": "active"
             },
@@ -1290,24 +1408,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdiction": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Jurisdiction",
-            "rid": "ri.KyoninkaPermit.jurisdiction",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KyoninkaPermit.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "permitCode": {
+          "permitNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PermitCode",
-            "rid": "ri.KyoninkaPermit.permitCode",
+            "displayName": "PermitNumber",
+            "rid": "ri.KyoninkaPermit.permitNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KyoninkaPermit.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.KyoninkaPermit.status",
             "status": {
               "type": "active"
             },
@@ -1320,6 +1462,30 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.KyoninkaPermit.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validFrom": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ValidFrom",
+            "rid": "ri.KyoninkaPermit.validFrom",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validUntil": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ValidUntil",
+            "rid": "ri.KyoninkaPermit.validUntil",
             "status": {
               "type": "active"
             },
@@ -1348,7 +1514,7 @@
     "RobotaxiOrganism": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1360,34 +1526,43 @@
           "apiName": "heldPermits",
           "cardinality": "MANY",
           "displayName": "heldPermits",
-          "linkTypeRid": "ri.RobotaxiOrganism.organism-holds-permit.KyoninkaPermit",
+          "linkTypeRid": "ri.RobotaxiOrganism.holds-permit.KyoninkaPermit",
           "objectTypeApiName": "KyoninkaPermit",
           "status": "ACTIVE"
         },
         {
-          "apiName": "overseeingGovernor",
+          "apiName": "monitoringGovernor",
           "cardinality": "ONE",
-          "displayName": "overseeingGovernor",
+          "displayName": "monitoringGovernor",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SafetyGovernor.governor-oversees-organism.RobotaxiOrganism",
+          "linkTypeRid": "ri.SafetyGovernor.monitors-organism.RobotaxiOrganism",
           "objectTypeApiName": "SafetyGovernor",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "applicableProcedure",
-          "cardinality": "ONE",
-          "displayName": "applicableProcedure",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DeploymentProcedure.procedure-targets-organism.RobotaxiOrganism",
-          "objectTypeApiName": "DeploymentProcedure",
           "status": "ACTIVE"
         },
         {
           "apiName": "publishedRecords",
           "cardinality": "MANY",
           "displayName": "publishedRecords",
-          "linkTypeRid": "ri.RobotaxiOrganism.organism-publishes-record.SocialPublication",
+          "linkTypeRid": "ri.RobotaxiOrganism.discloses-via-publication.SocialPublication",
           "objectTypeApiName": "SocialPublication",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kyoninka-robotaxi-permit-to-repository-anchor.RobotaxiOrganism",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kyoninka-robotaxi-permit-to-canonical-parent.RobotaxiOrganism",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1395,7 +1570,7 @@
         "aliases": [],
         "apiName": "RobotaxiOrganism",
         "datasources": [],
-        "description": "The artificial organism representing the robotaxi service entity that holds and exercises permits.",
+        "description": "A driverless-taxi service entity that holds and manages the legal right to carry passengers on public roads.",
         "displayName": "Robotaxi Organism",
         "icon": {
           "color": "#2D72D2",
@@ -1405,24 +1580,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "activationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.RobotaxiOrganism.createdAt",
+            "displayName": "ActivationTimestamp",
+            "rid": "ri.RobotaxiOrganism.activationTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deploymentPhase": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DeploymentPhase",
-            "rid": "ri.RobotaxiOrganism.deploymentPhase",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RobotaxiOrganism.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.RobotaxiOrganism.createdAt",
             "status": {
               "type": "active"
             },
@@ -1465,6 +1652,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fleetCapacity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FleetCapacity",
+            "rid": "ri.RobotaxiOrganism.fleetCapacity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1477,36 +1676,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governorId": {
+          "jurisdictionCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernorId",
-            "rid": "ri.RobotaxiOrganism.governorId",
+            "displayName": "JurisdictionCode",
+            "rid": "ri.RobotaxiOrganism.jurisdictionCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.RobotaxiOrganism.isActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RobotaxiOrganism.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "organismName": {
+          "operatingRegion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OrganismName",
-            "rid": "ri.RobotaxiOrganism.organismName",
+            "displayName": "OperatingRegion",
+            "rid": "ri.RobotaxiOrganism.operatingRegion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RobotaxiOrganism.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1547,7 +1758,7 @@
     "SafetyGovernor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1556,10 +1767,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "overseenOrganisms",
+          "apiName": "monitoredOrganisms",
           "cardinality": "MANY",
-          "displayName": "overseenOrganisms",
-          "linkTypeRid": "ri.SafetyGovernor.governor-oversees-organism.RobotaxiOrganism",
+          "displayName": "monitoredOrganisms",
+          "linkTypeRid": "ri.SafetyGovernor.monitors-organism.RobotaxiOrganism",
           "objectTypeApiName": "RobotaxiOrganism",
           "status": "ACTIVE"
         }
@@ -1568,8 +1779,8 @@
         "aliases": [],
         "apiName": "SafetyGovernor",
         "datasources": [],
-        "description": "The governance actor that enforces statutory conditions and safety rules on the robotaxi organism.",
-        "displayName": "SafetyGovernor",
+        "description": "An automated governance entity that monitors and enforces safety conditions for robotaxi operations.",
+        "displayName": "Safety Governor",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1578,6 +1789,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SafetyGovernor.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "complianceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ComplianceScore",
+            "rid": "ri.SafetyGovernor.complianceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1596,18 +1831,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SafetyGovernor.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "enforcedRules": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "EnforcedRules",
-            "rid": "ri.SafetyGovernor.enforcedRules",
             "status": {
               "type": "active"
             },
@@ -1650,48 +1873,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governorName": {
+          "governorLevel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernorName",
-            "rid": "ri.SafetyGovernor.governorName",
+            "displayName": "GovernorLevel",
+            "rid": "ri.SafetyGovernor.governorLevel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnforcing": {
+          "interventionThreshold": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "IsEnforcing",
-            "rid": "ri.SafetyGovernor.isEnforcing",
+            "displayName": "InterventionThreshold",
+            "rid": "ri.SafetyGovernor.interventionThreshold",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdictionScope": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "JurisdictionScope",
-            "rid": "ri.SafetyGovernor.jurisdictionScope",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastAuditAt": {
+          "lastAssessmentTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastAuditAt",
-            "rid": "ri.SafetyGovernor.lastAuditAt",
+            "displayName": "LastAssessmentTimestamp",
+            "rid": "ri.SafetyGovernor.lastAssessmentTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "monitoringEnabled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "MonitoringEnabled",
+            "rid": "ri.SafetyGovernor.monitoringEnabled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SafetyGovernor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SafetyGovernor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1732,7 +1979,7 @@
     "SocialPublication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1741,11 +1988,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "publishingOrganism",
+          "apiName": "disclosingOrganism",
           "cardinality": "ONE",
-          "displayName": "publishingOrganism",
+          "displayName": "disclosingOrganism",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RobotaxiOrganism.organism-publishes-record.SocialPublication",
+          "linkTypeRid": "ri.RobotaxiOrganism.discloses-via-publication.SocialPublication",
           "objectTypeApiName": "RobotaxiOrganism",
           "status": "ACTIVE"
         }
@@ -1754,7 +2001,7 @@
         "aliases": [],
         "apiName": "SocialPublication",
         "datasources": [],
-        "description": "An AT Protocol publication (post, feed entry) surfaced by the kyoninka organism for public transparency.",
+        "description": "A transparency record published via the AT Protocol to disclose operational status and compliance posture.",
         "displayName": "Social Publication",
         "icon": {
           "color": "#2D72D2",
@@ -1764,12 +2011,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "contentHash": {
+          "audienceScope": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentHash",
-            "rid": "ri.SocialPublication.contentHash",
+            "displayName": "AudienceScope",
+            "rid": "ri.SocialPublication.audienceScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPublication.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1836,12 +2095,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublic": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsPublic",
-            "rid": "ri.SocialPublication.isPublic",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPublication.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1860,24 +2119,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedAt": {
+          "publishedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PublishedAt",
-            "rid": "ri.SocialPublication.publishedAt",
+            "displayName": "PublishedTimestamp",
+            "rid": "ri.SocialPublication.publishedTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relatedOrganismId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RelatedOrganismId",
-            "rid": "ri.SocialPublication.relatedOrganismId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPublication.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transparencyLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TransparencyLevel",
+            "rid": "ri.SocialPublication.transparencyLevel",
             "status": {
               "type": "active"
             },
@@ -1907,6 +2178,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Verified",
+            "rid": "ri.SocialPublication.verified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SocialPublication",
@@ -1918,7 +2201,7 @@
     "StatutoryFiling": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1927,12 +2210,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "relatedPermit",
+          "apiName": "supportedProcedure",
           "cardinality": "ONE",
-          "displayName": "relatedPermit",
+          "displayName": "supportedProcedure",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KyoninkaPermit.permit-requires-filing.StatutoryFiling",
-          "objectTypeApiName": "KyoninkaPermit",
+          "linkTypeRid": "ri.DeploymentProcedure.supports-filing.StatutoryFiling",
+          "objectTypeApiName": "DeploymentProcedure",
           "status": "ACTIVE"
         }
       ],
@@ -1940,7 +2223,7 @@
         "aliases": [],
         "apiName": "StatutoryFiling",
         "datasources": [],
-        "description": "A regulatory filing or submission required as part of the permit lifecycle.",
+        "description": "A formal regulatory filing submitted to a government authority as part of the permit or deployment process.",
         "displayName": "Statutory Filing",
         "icon": {
           "color": "#2D72D2",
@@ -1950,12 +2233,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StatutoryFiling.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.StatutoryFiling.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "documentCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DocumentCount",
+            "rid": "ri.StatutoryFiling.documentCount",
             "status": {
               "type": "active"
             },
@@ -1998,6 +2305,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "filingDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FilingDigest",
+            "rid": "ri.StatutoryFiling.filingDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "filingType": {
             "dataType": {
               "type": "string"
@@ -2022,12 +2341,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relatedPermitId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RelatedPermitId",
-            "rid": "ri.StatutoryFiling.relatedPermitId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StatutoryFiling.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StatutoryFiling.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2046,24 +2377,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewerNotes": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReviewerNotes",
-            "rid": "ri.StatutoryFiling.reviewerNotes",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "submittedAt": {
+          "submissionTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SubmittedAt",
-            "rid": "ri.StatutoryFiling.submittedAt",
+            "displayName": "SubmissionTimestamp",
+            "rid": "ri.StatutoryFiling.submissionTimestamp",
             "status": {
               "type": "active"
             },
@@ -2100,54 +2419,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kyoninkaRobotaxiPermitGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kyoninkaRobotaxiPermitGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kyoninka-robotaxi-permit-to-repository-anchor.RobotaxiOrganism",
+          "objectTypeApiName": "RobotaxiOrganism",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kyoninkaRobotaxiPermitDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kyoninkaRobotaxiPermitDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kyoninka-robotaxi-permit-to-canonical-parent.RobotaxiOrganism",
+          "objectTypeApiName": "RobotaxiOrganism",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKyoninka",
-    "description": "Governed ontology for the cross-jurisdiction permits, licences, filings and statutory conditions a driverless-taxi service must hold before it may legally carry a passenger on a public road.",
-    "displayName": "Kyoninka Robotaxi Legal-Deployment Ontology",
+    "description": "Governed ontology for cross-jurisdiction robotaxi legal-deployment permits, statutory filings, safety governance, and social transparency publication.",
+    "displayName": "Kyoninka Robotaxi Permit Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kyoninka-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -17,24 +17,39 @@ import type {
 
 export namespace SafetyGovernor {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'complianceScore'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enforcedRules'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorName'
-    | 'isEnforcing'
-    | 'jurisdictionScope'
-    | 'lastAuditAt'
+    | 'governorLevel'
+    | 'interventionThreshold'
+    | 'lastAssessmentTimestamp'
+    | 'monitoringEnabled'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly overseenOrganisms: RobotaxiOrganism.ObjectSet;
+    readonly monitoredOrganisms: RobotaxiOrganism.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComplianceScore'
+     */
+    readonly complianceScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -47,12 +62,6 @@ export namespace SafetyGovernor {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EnforcedRules'
-     */
-    readonly enforcedRules: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +83,39 @@ export namespace SafetyGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorName'
+     *   display name: 'GovernorLevel'
      */
-    readonly governorName: $PropType['string'] | undefined;
+    readonly governorLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforcing'
+     *   display name: 'InterventionThreshold'
      */
-    readonly isEnforcing: $PropType['boolean'] | undefined;
+    readonly interventionThreshold: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionScope'
+     *   display name: 'LastAssessmentTimestamp'
      */
-    readonly jurisdictionScope: $PropType['string'] | undefined;
+    readonly lastAssessmentTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAuditAt'
+     *   display name: 'MonitoringEnabled'
      */
-    readonly lastAuditAt: $PropType['timestamp'] | undefined;
+    readonly monitoringEnabled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +158,8 @@ export interface SafetyGovernor extends $ObjectTypeDefinition {
     strictProps: SafetyGovernor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SafetyGovernor';
-    description: 'The governance actor that enforces statutory conditions and safety rules on the robotaxi organism.';
-    displayName: 'SafetyGovernor';
+    description: 'An automated governance entity that monitors and enforces safety conditions for robotaxi operations.';
+    displayName: 'Safety Governor';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +167,30 @@ export interface SafetyGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      overseenOrganisms: $ObjectMetadata.Link<RobotaxiOrganism, true>;
+      monitoredOrganisms: $ObjectMetadata.Link<RobotaxiOrganism, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComplianceScore'
+       */
+      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,12 +203,6 @@ export interface SafetyGovernor extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EnforcedRules'
-       */
-      enforcedRules: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +224,39 @@ export interface SafetyGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorName'
+       *   display name: 'GovernorLevel'
        */
-      governorName: $PropertyDef<'string', 'nullable', 'single'>;
+      governorLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforcing'
+       *   display name: 'InterventionThreshold'
        */
-      isEnforcing: $PropertyDef<'boolean', 'nullable', 'single'>;
+      interventionThreshold: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionScope'
+       *   display name: 'LastAssessmentTimestamp'
        */
-      jurisdictionScope: $PropertyDef<'string', 'nullable', 'single'>;
+      lastAssessmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAuditAt'
+       *   display name: 'MonitoringEnabled'
        */
-      lastAuditAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      monitoringEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveDeploymentProcedure {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    approvalRequired: {
+      displayName: 'ApprovalRequired';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,6 +41,12 @@ export namespace approveDeploymentProcedure {
       nullable: false;
       type: 'string';
     };
+    estimatedDurationHours: {
+      displayName: 'EstimatedDurationHours';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,22 +59,22 @@ export namespace approveDeploymentProcedure {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    lastExecutedAt: {
-      displayName: 'LastExecutedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    procedureName: {
-      displayName: 'ProcedureName';
+    procedureVersion: {
+      displayName: 'ProcedureVersion';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     requiredPermits: {
@@ -64,12 +82,6 @@ export namespace approveDeploymentProcedure {
       multiplicity: false;
       nullable: false;
       type: 'integer';
-    };
-    targetPhase: {
-      displayName: 'TargetPhase';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace approveDeploymentProcedure {
   };
 
   /**
-   * Approve a deployment procedure for execution, verifying all required permits are active.
+   * Approve a deployment procedure for execution, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode.
    */
   export interface Params {
+    readonly approvalRequired?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly estimatedDurationHours: ActionParam.PrimitiveType<'integer'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastExecutedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly procedureVersion: ActionParam.PrimitiveType<'string'>;
 
-    readonly procedureName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly requiredPermits: ActionParam.PrimitiveType<'integer'>;
-
-    readonly targetPhase: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace approveDeploymentProcedure {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approve a deployment procedure for execution, verifying all required permits are active.
+     * Approve a deployment procedure for execution, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveDeploymentProcedure.Params,
@@ -132,29 +148,31 @@ export namespace approveDeploymentProcedure {
 }
 
 /**
- * Approve a deployment procedure for execution, verifying all required permits are active.
+ * Approve a deployment procedure for execution, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [approvalRequired]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"integer">} estimatedDurationHours
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastExecutedAt]
- * @param {ActionParam.PrimitiveType<"string">} procedureName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} procedureVersion
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} requiredPermits
- * @param {ActionParam.PrimitiveType<"string">} targetPhase
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveDeploymentProcedure extends ActionDefinition<approveDeploymentProcedure.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveDeploymentProcedure';
-    description: 'Approve a deployment procedure for execution, verifying all required permits are active.';
+    description: 'Approve a deployment procedure for execution, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode.';
     displayName: 'Approve Deployment Procedure';
     modifiedEntities: {
       DeploymentProcedure: {

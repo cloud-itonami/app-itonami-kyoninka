@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishTransparencyRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contentHash: {
-      displayName: 'ContentHash';
+    audienceScope: {
+      displayName: 'AudienceScope';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,11 +53,11 @@ export namespace publishTransparencyRecord {
       nullable: false;
       type: 'string';
     };
-    isPublic: {
-      displayName: 'IsPublic';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     publicationUri: {
       displayName: 'PublicationUri';
@@ -59,16 +65,22 @@ export namespace publishTransparencyRecord {
       nullable: false;
       type: 'string';
     };
-    publishedAt: {
-      displayName: 'PublishedAt';
+    publishedTimestamp: {
+      displayName: 'PublishedTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    relatedOrganismId: {
-      displayName: 'RelatedOrganismId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    transparencyLevel: {
+      displayName: 'TransparencyLevel';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -83,13 +95,21 @@ export namespace publishTransparencyRecord {
       nullable: false;
       type: 'string';
     };
+    verified: {
+      displayName: 'Verified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Publish a transparency record via the AT Protocol surface, linking it to the robotaxi organism.
+   * Publish a transparency record via the AT Protocol to disclose operational and compliance status.
    */
   export interface Params {
-    readonly contentHash: ActionParam.PrimitiveType<'string'>;
+    readonly audienceScope?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,23 +121,27 @@ export namespace publishTransparencyRecord {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublic?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly publicationUri: ActionParam.PrimitiveType<'string'>;
 
-    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly publishedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly relatedOrganismId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly transparencyLevel: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verified?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publish a transparency record via the AT Protocol surface, linking it to the robotaxi organism.
+     * Publish a transparency record via the AT Protocol to disclose operational and compliance status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishTransparencyRecord.Params,
@@ -132,29 +156,32 @@ export namespace publishTransparencyRecord {
 }
 
 /**
- * Publish a transparency record via the AT Protocol surface, linking it to the robotaxi organism.
+ * Publish a transparency record via the AT Protocol to disclose operational and compliance status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contentHash
+ * @param {ActionParam.PrimitiveType<"string">} [audienceScope]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublic]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} publicationUri
- * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
- * @param {ActionParam.PrimitiveType<"string">} [relatedOrganismId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} transparencyLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [verified]
  */
 export interface publishTransparencyRecord extends ActionDefinition<publishTransparencyRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishTransparencyRecord';
-    description: 'Publish a transparency record via the AT Protocol surface, linking it to the robotaxi organism.';
+    description: 'Publish a transparency record via the AT Protocol to disclose operational and compliance status.';
     displayName: 'Publish Transparency Record';
     modifiedEntities: {
       SocialPublication: {

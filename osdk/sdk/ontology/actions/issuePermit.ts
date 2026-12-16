@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issuePermit {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,46 +41,40 @@ export namespace issuePermit {
       nullable: false;
       type: 'string';
     };
-    expiresAt: {
-      displayName: 'ExpiresAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    issuedAt: {
-      displayName: 'IssuedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     issuingAuthority: {
       displayName: 'IssuingAuthority';
       multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    jurisdiction: {
-      displayName: 'Jurisdiction';
+    permitNumber: {
+      displayName: 'PermitNumber';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    permitCode: {
-      displayName: 'PermitCode';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    status: {
+      displayName: 'Status';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -89,12 +89,26 @@ export namespace issuePermit {
       nullable: false;
       type: 'string';
     };
+    validFrom: {
+      displayName: 'ValidFrom';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    validUntil: {
+      displayName: 'ValidUntil';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
   };
 
   /**
-   * Issue a new cross-jurisdiction permit for the robotaxi organism, recording the issuing authority and validity period.
+   * Issue a new statutory permit for a robotaxi organism, validating all prerequisite filings and safety conditions.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,29 +117,31 @@ export namespace issuePermit {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiresAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly issuingAuthority: ActionParam.PrimitiveType<'string'>;
 
-    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly issuingAuthority?: ActionParam.PrimitiveType<'string'> | null;
+    readonly permitNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdiction: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly permitCode: ActionParam.PrimitiveType<'string'>;
+    readonly status?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly validFrom: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly validUntil?: ActionParam.PrimitiveType<'timestamp'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issue a new cross-jurisdiction permit for the robotaxi organism, recording the issuing authority and validity period.
+     * Issue a new statutory permit for a robotaxi organism, validating all prerequisite filings and safety conditions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issuePermit.Params,
@@ -140,30 +156,32 @@ export namespace issuePermit {
 }
 
 /**
- * Issue a new cross-jurisdiction permit for the robotaxi organism, recording the issuing authority and validity period.
+ * Issue a new statutory permit for a robotaxi organism, validating all prerequisite filings and safety conditions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [expiresAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
- * @param {ActionParam.PrimitiveType<"string">} [issuingAuthority]
- * @param {ActionParam.PrimitiveType<"string">} jurisdiction
- * @param {ActionParam.PrimitiveType<"string">} permitCode
+ * @param {ActionParam.PrimitiveType<"string">} issuingAuthority
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} permitNumber
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [status]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"timestamp">} validFrom
+ * @param {ActionParam.PrimitiveType<"timestamp">} [validUntil]
  */
 export interface issuePermit extends ActionDefinition<issuePermit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issuePermit';
-    description: 'Issue a new cross-jurisdiction permit for the robotaxi organism, recording the issuing authority and validity period.';
+    description: 'Issue a new statutory permit for a robotaxi organism, validating all prerequisite filings and safety conditions.';
     displayName: 'Issue Permit';
     modifiedEntities: {
       KyoninkaPermit: {

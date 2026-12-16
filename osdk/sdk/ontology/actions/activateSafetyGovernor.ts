@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateSafetyGovernor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    complianceScore: {
+      displayName: 'ComplianceScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +34,6 @@ export namespace activateSafetyGovernor {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    enforcedRules: {
-      displayName: 'EnforcedRules';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,29 +53,41 @@ export namespace activateSafetyGovernor {
       nullable: false;
       type: 'string';
     };
-    governorName: {
-      displayName: 'GovernorName';
+    governorLevel: {
+      displayName: 'GovernorLevel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isEnforcing: {
-      displayName: 'IsEnforcing';
+    interventionThreshold: {
+      displayName: 'InterventionThreshold';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    lastAssessmentTimestamp: {
+      displayName: 'LastAssessmentTimestamp';
       multiplicity: false;
       nullable: true;
+      type: 'timestamp';
+    };
+    monitoringEnabled: {
+      displayName: 'MonitoringEnabled';
+      multiplicity: false;
+      nullable: false;
       type: 'boolean';
     };
-    jurisdictionScope: {
-      displayName: 'JurisdictionScope';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    lastAuditAt: {
-      displayName: 'LastAuditAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,16 @@ export namespace activateSafetyGovernor {
   };
 
   /**
-   * Activate or re-activate the SafetyGovernor to begin enforcing statutory conditions on the organism.
+   * Activate real-time safety monitoring for a robotaxi organism with configured intervention thresholds.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly complianceScore?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly enforcedRules: ActionParam.PrimitiveType<'integer'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -101,13 +121,17 @@ export namespace activateSafetyGovernor {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorName: ActionParam.PrimitiveType<'string'>;
+    readonly governorLevel: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnforcing?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly interventionThreshold: ActionParam.PrimitiveType<'double'>;
 
-    readonly jurisdictionScope?: ActionParam.PrimitiveType<'string'> | null;
+    readonly lastAssessmentTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly lastAuditAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly monitoringEnabled: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace activateSafetyGovernor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activate or re-activate the SafetyGovernor to begin enforcing statutory conditions on the organism.
+     * Activate real-time safety monitoring for a robotaxi organism with configured intervention thresholds.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateSafetyGovernor.Params,
@@ -132,29 +156,32 @@ export namespace activateSafetyGovernor {
 }
 
 /**
- * Activate or re-activate the SafetyGovernor to begin enforcing statutory conditions on the organism.
+ * Activate real-time safety monitoring for a robotaxi organism with configured intervention thresholds.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [complianceScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"integer">} enforcedRules
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} governorName
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnforcing]
- * @param {ActionParam.PrimitiveType<"string">} [jurisdictionScope]
- * @param {ActionParam.PrimitiveType<"timestamp">} lastAuditAt
+ * @param {ActionParam.PrimitiveType<"string">} governorLevel
+ * @param {ActionParam.PrimitiveType<"double">} interventionThreshold
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastAssessmentTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} monitoringEnabled
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateSafetyGovernor extends ActionDefinition<activateSafetyGovernor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateSafetyGovernor';
-    description: 'Activate or re-activate the SafetyGovernor to begin enforcing statutory conditions on the organism.';
+    description: 'Activate real-time safety monitoring for a robotaxi organism with configured intervention thresholds.';
     displayName: 'Activate Safety Governor';
     modifiedEntities: {
       SafetyGovernor: {

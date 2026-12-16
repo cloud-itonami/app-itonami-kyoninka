@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kyoninka
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kyoninkarobotaxipermit.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kyoninka")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6199)
+    (:md/sha256 "2009887fdd5fd53a21a38466326a5bd5d0c3404208b92fb3f9f10ad6d1874bf1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/DESIGN.md")
+    (:md/role :doc)
+    (:md/bytes 7575)
+    (:md/sha256 "80523e48cfa25b52fd43eac83045b6c512e0e4827c23fbffaa60ca4ee28540b3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0001-architecture.md")
+    (:md/role :adr)
+    (:md/bytes 4923)
+    (:md/sha256 "8227924a885a0be9f00d8945e8d611f81f2eed7213c83fd4b12d759424c78c18"))
+
+)

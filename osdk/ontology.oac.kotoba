@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kyoninka")
   (:iri-base "https://itonami.cloud/ns/kyoninka-robotaxi-permit#")
-
-  (class :kyoninka-robotaxi-permit/KyoninkaPermit
-    (:extends [:kotoba/Resource])
-    (:implements [:kyoninka-robotaxi-permit/DomainGovernedArtifact])
-    (:primary-key :kyoninka-robotaxi-permit/entityId)
-    (:required [:kyoninka-robotaxi-permit/entityId :kyoninka-robotaxi-permit/permitCode :kyoninka-robotaxi-permit/jurisdiction :kyoninka-robotaxi-permit/issuedAt :kyoninka-robotaxi-permit/expiresAt :kyoninka-robotaxi-permit/isActive :kyoninka-robotaxi-permit/issuingAuthority])
-    (:invariant "All permits linked to an organism in production phase must have isActive=true and expiresAt > now.")
-    (:meaning "Enforces that a RobotaxiOrganism cannot transition to production phase without all required KyoninkaPermit records being active."))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kyoninka-robotaxi-permit/RobotaxiOrganism
     (:extends [:kotoba/Resource])
-    (:implements [:kyoninka-robotaxi-permit/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kyoninka-robotaxi-permit/entityId)
-    (:required [:kyoninka-robotaxi-permit/entityId :kyoninka-robotaxi-permit/organismName :kyoninka-robotaxi-permit/deploymentPhase :kyoninka-robotaxi-permit/governorId :kyoninka-robotaxi-permit/isActive])
-    (:invariant "A SafetyGovernor's jurisdictionScope must encompass the jurisdiction of every permit held by the organism it oversees.")
-    (:meaning "Ensures that only the designated SafetyGovernor may enforce or modify statutory conditions on a RobotaxiOrganism."))
+    (:required [:kyoninka-robotaxi-permit/entityId :kyoninka-robotaxi-permit/jurisdictionCode :kyoninka-robotaxi-permit/operatingRegion :kyoninka-robotaxi-permit/fleetCapacity :kyoninka-robotaxi-permit/activationTimestamp])
+    (:invariant "A permit must have a valid validationDigest before transitioning to ACTIVE status.")
+    (:meaning "Governs the state transitions of a KyoninkaPermit from issuance through renewal to revocation."))
+
+  (class :kyoninka-robotaxi-permit/KyoninkaPermit
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kyoninka-robotaxi-permit/entityId)
+    (:required [:kyoninka-robotaxi-permit/entityId :kyoninka-robotaxi-permit/permitNumber :kyoninka-robotaxi-permit/issuingAuthority :kyoninka-robotaxi-permit/validFrom :kyoninka-robotaxi-permit/validUntil :kyoninka-robotaxi-permit/status])
+    (:invariant "A SafetyGovernor cannot monitor an organism whose egressPermitted is false.")
+    (:meaning "Enforces safety conditions monitored by the SafetyGovernor against the RobotaxiOrganism's operational parameters."))
 
   (class :kyoninka-robotaxi-permit/SafetyGovernor
     (:extends [:kotoba/Resource])
-    (:implements [:kyoninka-robotaxi-permit/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kyoninka-robotaxi-permit/entityId)
-    (:required [:kyoninka-robotaxi-permit/entityId :kyoninka-robotaxi-permit/governorName :kyoninka-robotaxi-permit/enforcedRules :kyoninka-robotaxi-permit/lastAuditAt :kyoninka-robotaxi-permit/isEnforcing :kyoninka-robotaxi-permit/jurisdictionScope])
-    (:invariant "A StatutoryFiling with reviewStatus=approved must have a non-empty reviewerNotes field and a submittedAt timestamp prior to the related perm")
-    (:meaning "Guarantees that no StatutoryFiling can be approved without a corresponding review by the issuing authority."))
-
-  (class :kyoninka-robotaxi-permit/StatutoryFiling
-    (:extends [:kotoba/Resource])
-    (:implements [:kyoninka-robotaxi-permit/DomainGovernedArtifact])
-    (:primary-key :kyoninka-robotaxi-permit/entityId)
-    (:required [:kyoninka-robotaxi-permit/entityId :kyoninka-robotaxi-permit/filingType :kyoninka-robotaxi-permit/submittedAt :kyoninka-robotaxi-permit/reviewStatus :kyoninka-robotaxi-permit/relatedPermitId :kyoninka-robotaxi-permit/reviewerNotes])
-    (:invariant "A DeploymentProcedure with isApproved=true must have requiredPermits <= count of active permits on the target organism.")
-    (:meaning "Prevents execution of a DeploymentProcedure unless all required permits are active and the governor has approved the procedure."))
+    (:required [:kyoninka-robotaxi-permit/entityId :kyoninka-robotaxi-permit/governorLevel :kyoninka-robotaxi-permit/monitoringEnabled :kyoninka-robotaxi-permit/interventionThreshold :kyoninka-robotaxi-permit/lastAssessmentTimestamp :kyoninka-robotaxi-permit/complianceScore])
+    (:invariant "All supporting filings must have reviewStatus APPROVED before the procedure can be approved.")
+    (:meaning "Maintains the ordered sequence of StatutoryFilings supporting a DeploymentProcedure."))
 
   (class :kyoninka-robotaxi-permit/DeploymentProcedure
     (:extends [:kotoba/Resource])
-    (:implements [:kyoninka-robotaxi-permit/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kyoninka-robotaxi-permit/entityId)
-    (:required [:kyoninka-robotaxi-permit/entityId :kyoninka-robotaxi-permit/procedureName :kyoninka-robotaxi-permit/targetPhase :kyoninka-robotaxi-permit/requiredPermits :kyoninka-robotaxi-permit/lastExecutedAt :kyoninka-robotaxi-permit/isApproved])
-    (:invariant "A SocialPublication with isPublic=true must reference a RobotaxiOrganism with isActive=true and a contentHash that matches the CID of the pu")
-    (:meaning "Ensures that every SocialPublication is attributable to a valid, active RobotaxiOrganism."))
+    (:required [:kyoninka-robotaxi-permit/entityId :kyoninka-robotaxi-permit/procedureVersion :kyoninka-robotaxi-permit/requiredPermits :kyoninka-robotaxi-permit/estimatedDurationHours :kyoninka-robotaxi-permit/approvalRequired])
+    (:invariant "A SocialPublication cannot be published unless the holding organism has at least one ACTIVE permit.")
+    (:meaning "Controls when a SocialPublication may be issued based on the organism's current permit and compliance state."))
+
+  (class :kyoninka-robotaxi-permit/StatutoryFiling
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kyoninka-robotaxi-permit/entityId)
+    (:required [:kyoninka-robotaxi-permit/entityId :kyoninka-robotaxi-permit/filingType :kyoninka-robotaxi-permit/submissionTimestamp :kyoninka-robotaxi-permit/reviewStatus :kyoninka-robotaxi-permit/documentCount :kyoninka-robotaxi-permit/filingDigest])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A formal regulatory filing submitted to a government authority as part of the permit or deployment process."))
 
   (class :kyoninka-robotaxi-permit/SocialPublication
     (:extends [:kotoba/Resource])
-    (:implements [:kyoninka-robotaxi-permit/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kyoninka-robotaxi-permit/entityId)
-    (:required [:kyoninka-robotaxi-permit/entityId :kyoninka-robotaxi-permit/publicationUri :kyoninka-robotaxi-permit/publishedAt :kyoninka-robotaxi-permit/contentHash :kyoninka-robotaxi-permit/isPublic :kyoninka-robotaxi-permit/relatedOrganismId])
+    (:required [:kyoninka-robotaxi-permit/entityId :kyoninka-robotaxi-permit/publicationUri :kyoninka-robotaxi-permit/transparencyLevel :kyoninka-robotaxi-permit/publishedTimestamp :kyoninka-robotaxi-permit/verified :kyoninka-robotaxi-permit/audienceScope])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An AT Protocol publication (post, feed entry) surfaced by the kyoninka organism for public transparency."))
+    (:meaning "A transparency record published via the AT Protocol to disclose operational status and compliance posture."))
 
-  (relation :kyoninka-robotaxi-permit/organismHoldsPermit
+  (relation :kyoninka-robotaxi-permit/holdsPermit
     (:from :kyoninka-robotaxi-permit/RobotaxiOrganism)
     (:to :kyoninka-robotaxi-permit/KyoninkaPermit)
     (:foreign-key :kyoninka-robotaxi-permit/entityId))
 
-  (relation :kyoninka-robotaxi-permit/governorOverseesOrganism
+  (relation :kyoninka-robotaxi-permit/monitorsOrganism
     (:from :kyoninka-robotaxi-permit/SafetyGovernor)
     (:to :kyoninka-robotaxi-permit/RobotaxiOrganism)
     (:foreign-key :kyoninka-robotaxi-permit/entityId))
 
-  (relation :kyoninka-robotaxi-permit/permitRequiresFiling
+  (relation :kyoninka-robotaxi-permit/requiresProcedure
     (:from :kyoninka-robotaxi-permit/KyoninkaPermit)
+    (:to :kyoninka-robotaxi-permit/DeploymentProcedure)
+    (:foreign-key :kyoninka-robotaxi-permit/entityId))
+
+  (relation :kyoninka-robotaxi-permit/supportsFiling
+    (:from :kyoninka-robotaxi-permit/DeploymentProcedure)
     (:to :kyoninka-robotaxi-permit/StatutoryFiling)
     (:foreign-key :kyoninka-robotaxi-permit/entityId))
 
-  (relation :kyoninka-robotaxi-permit/procedureTargetsOrganism
-    (:from :kyoninka-robotaxi-permit/DeploymentProcedure)
-    (:to :kyoninka-robotaxi-permit/RobotaxiOrganism)
-    (:foreign-key :kyoninka-robotaxi-permit/entityId))
-
-  (relation :kyoninka-robotaxi-permit/organismPublishesRecord
+  (relation :kyoninka-robotaxi-permit/disclosesViaPublication
     (:from :kyoninka-robotaxi-permit/RobotaxiOrganism)
     (:to :kyoninka-robotaxi-permit/SocialPublication)
     (:foreign-key :kyoninka-robotaxi-permit/entityId))
+
+  (cross-relation :kyoninka-robotaxi-permit/kyoninkaRobotaxiPermitToRepositoryAnchor
+    (:from :kyoninka-robotaxi-permit/RobotaxiOrganism)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kyoninka-robotaxi-permit/repositoryAnchorId))
+
+  (cross-relation :kyoninka-robotaxi-permit/kyoninkaRobotaxiPermitToCanonicalParent
+    (:from :kyoninka-robotaxi-permit/RobotaxiOrganism)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kyoninka-robotaxi-permit/canonicalTargetId))
 
   (action :kyoninka-robotaxi-permit/issue-permit
     (:target :kyoninka-robotaxi-permit/KyoninkaPermit)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Issue a new cross-jurisdiction permit for the robotaxi organism, recording the issuing authority and validity period."))
-
-  (action :kyoninka-robotaxi-permit/submit-statutory-filing
-    (:target :kyoninka-robotaxi-permit/StatutoryFiling)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Submit a regulatory filing against an existing permit, initiating the review process."))
+    (:meaning "Issue a new statutory permit for a robotaxi organism, validating all prerequisite filings and safety conditions."))
 
   (action :kyoninka-robotaxi-permit/approve-deployment-procedure
     (:target :kyoninka-robotaxi-permit/DeploymentProcedure)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Approve a deployment procedure for execution, verifying all required permits are active."))
+    (:meaning "Approve a deployment procedure for execution, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode."))
 
-  (action :kyoninka-robotaxi-permit/activate-safety-governor
-    (:target :kyoninka-robotaxi-permit/SafetyGovernor)
+  (action :kyoninka-robotaxi-permit/submit-statutory-filing
+    (:target :kyoninka-robotaxi-permit/StatutoryFiling)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Activate or re-activate the SafetyGovernor to begin enforcing statutory conditions on the organism."))
+    (:meaning "Submit a regulatory filing to the appropriate government authority with supporting documentation."))
 
   (action :kyoninka-robotaxi-permit/publish-transparency-record
     (:target :kyoninka-robotaxi-permit/SocialPublication)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publish a transparency record via the AT Protocol surface, linking it to the robotaxi organism."))
+    (:meaning "Publish a transparency record via the AT Protocol to disclose operational and compliance status."))
+
+  (action :kyoninka-robotaxi-permit/activate-safety-governor
+    (:target :kyoninka-robotaxi-permit/SafetyGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate real-time safety monitoring for a robotaxi organism with configured intervention thresholds."))
 
 )

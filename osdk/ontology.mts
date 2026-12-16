@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,98 +34,144 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kyoninka under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objKyoninkaPermit = defineObject({
-  apiName: "KyoninkaPermit",
-  displayName: "Kyoninka Permit",
-  pluralDisplayName: "Kyoninka Permits",
-  description: "A cross-jurisdiction permit or licence that the robotaxi service must hold before legal operation.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    permitCode: str(),
-    jurisdiction: str(),
-    issuedAt: ts(),
-    expiresAt: ts(),
-    isActive: bool(),
-    issuingAuthority: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objRobotaxiOrganism = defineObject({
   apiName: "RobotaxiOrganism",
   displayName: "Robotaxi Organism",
   pluralDisplayName: "Robotaxi Organisms",
-  description: "The artificial organism representing the robotaxi service entity that holds and exercises permits.",
+  description: "A driverless-taxi service entity that holds and manages the legal right to carry passengers on public roads.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    organismName: str(),
-    deploymentPhase: str(),
-    governorId: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    jurisdictionCode: str(),
+    operatingRegion: str(),
+    fleetCapacity: int(),
+    activationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objKyoninkaPermit = defineObject({
+  apiName: "KyoninkaPermit",
+  displayName: "Kyoninka Permit",
+  pluralDisplayName: "Kyoninka Permits",
+  description: "A statutory permit or licence authorizing a robotaxi organism to operate in a specific jurisdiction.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    permitNumber: str(),
+    issuingAuthority: str(),
+    validFrom: ts(),
+    validUntil: ts(),
+    status: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,47 +179,26 @@ export const objRobotaxiOrganism = defineObject({
 
 export const objSafetyGovernor = defineObject({
   apiName: "SafetyGovernor",
-  displayName: "SafetyGovernor",
-  pluralDisplayName: "SafetyGovernors",
-  description: "The governance actor that enforces statutory conditions and safety rules on the robotaxi organism.",
+  displayName: "Safety Governor",
+  pluralDisplayName: "Safety Governors",
+  description: "An automated governance entity that monitors and enforces safety conditions for robotaxi operations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    governorName: str(),
-    enforcedRules: int(),
-    lastAuditAt: ts(),
-    isEnforcing: bool(),
-    jurisdictionScope: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objStatutoryFiling = defineObject({
-  apiName: "StatutoryFiling",
-  displayName: "Statutory Filing",
-  pluralDisplayName: "Statutory Filings",
-  description: "A regulatory filing or submission required as part of the permit lifecycle.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    filingType: str(),
-    submittedAt: ts(),
-    reviewStatus: str(),
-    relatedPermitId: str(),
-    reviewerNotes: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    governorLevel: str(),
+    monitoringEnabled: bool(),
+    interventionThreshold: dbl(),
+    lastAssessmentTimestamp: ts(),
+    complianceScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,21 +208,50 @@ export const objDeploymentProcedure = defineObject({
   apiName: "DeploymentProcedure",
   displayName: "Deployment Procedure",
   pluralDisplayName: "Deployment Procedures",
-  description: "A governed procedure defining the steps required to deploy or transition the robotaxi organism.",
+  description: "A structured procedure defining the steps and conditions required to deploy a robotaxi organism in a jurisdiction.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    procedureName: str(),
-    targetPhase: str(),
+    procedureVersion: str(),
     requiredPermits: int(),
-    lastExecutedAt: ts(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    estimatedDurationHours: int(),
+    approvalRequired: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objStatutoryFiling = defineObject({
+  apiName: "StatutoryFiling",
+  displayName: "Statutory Filing",
+  pluralDisplayName: "Statutory Filings",
+  description: "A formal regulatory filing submitted to a government authority as part of the permit or deployment process.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    filingType: str(),
+    submissionTimestamp: ts(),
+    reviewStatus: str(),
+    documentCount: int(),
+    filingDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,28 +261,31 @@ export const objSocialPublication = defineObject({
   apiName: "SocialPublication",
   displayName: "Social Publication",
   pluralDisplayName: "Social Publications",
-  description: "An AT Protocol publication (post, feed entry) surfaced by the kyoninka organism for public transparency.",
+  description: "A transparency record published via the AT Protocol to disclose operational status and compliance posture.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     publicationUri: str(),
-    publishedAt: ts(),
-    contentHash: str(),
-    isPublic: bool(),
-    relatedOrganismId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    transparencyLevel: str(),
+    publishedTimestamp: ts(),
+    verified: bool(),
+    audienceScope: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkOrganismHoldsPermit = defineLink({
-  apiName: "organismHoldsPermit",
+export const linkHoldsPermit = defineLink({
+  apiName: "holdsPermit",
   one: {
     object: objRobotaxiOrganism,
     metadata: {
@@ -247,77 +307,77 @@ export const linkOrganismHoldsPermit = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkGovernorOverseesOrganism = defineLink({
-  apiName: "governorOverseesOrganism",
+export const linkMonitorsOrganism = defineLink({
+  apiName: "monitorsOrganism",
   one: {
     object: objSafetyGovernor,
     metadata: {
-      apiName: "overseenOrganisms",
-      displayName: "overseenOrganisms",
-      pluralDisplayName: "overseenOrganisms",
+      apiName: "monitoredOrganisms",
+      displayName: "monitoredOrganisms",
+      pluralDisplayName: "monitoredOrganisms",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objRobotaxiOrganism,
     metadata: {
-      apiName: "overseeingGovernor",
-      displayName: "overseeingGovernor",
-      pluralDisplayName: "overseeingGovernor",
+      apiName: "monitoringGovernor",
+      displayName: "monitoringGovernor",
+      pluralDisplayName: "monitoringGovernor",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPermitRequiresFiling = defineLink({
-  apiName: "permitRequiresFiling",
+export const linkRequiresProcedure = defineLink({
+  apiName: "requiresProcedure",
   one: {
     object: objKyoninkaPermit,
     metadata: {
-      apiName: "requiredFilings",
-      displayName: "requiredFilings",
-      pluralDisplayName: "requiredFilings",
+      apiName: "requiredProcedures",
+      displayName: "requiredProcedures",
+      pluralDisplayName: "requiredProcedures",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDeploymentProcedure,
+    metadata: {
+      apiName: "requiringPermit",
+      displayName: "requiringPermit",
+      pluralDisplayName: "requiringPermit",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSupportsFiling = defineLink({
+  apiName: "supportsFiling",
+  one: {
+    object: objDeploymentProcedure,
+    metadata: {
+      apiName: "supportingFilings",
+      displayName: "supportingFilings",
+      pluralDisplayName: "supportingFilings",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objStatutoryFiling,
     metadata: {
-      apiName: "relatedPermit",
-      displayName: "relatedPermit",
-      pluralDisplayName: "relatedPermit",
+      apiName: "supportedProcedure",
+      displayName: "supportedProcedure",
+      pluralDisplayName: "supportedProcedure",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProcedureTargetsOrganism = defineLink({
-  apiName: "procedureTargetsOrganism",
-  one: {
-    object: objDeploymentProcedure,
-    metadata: {
-      apiName: "targetedOrganisms",
-      displayName: "targetedOrganisms",
-      pluralDisplayName: "targetedOrganisms",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objRobotaxiOrganism,
-    metadata: {
-      apiName: "applicableProcedure",
-      displayName: "applicableProcedure",
-      pluralDisplayName: "applicableProcedure",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkOrganismPublishesRecord = defineLink({
-  apiName: "organismPublishesRecord",
+export const linkDisclosesViaPublication = defineLink({
+  apiName: "disclosesViaPublication",
   one: {
     object: objRobotaxiOrganism,
     metadata: {
@@ -330,45 +390,72 @@ export const linkOrganismPublishesRecord = defineLink({
   toMany: {
     object: objSocialPublication,
     metadata: {
-      apiName: "publishingOrganism",
-      displayName: "publishingOrganism",
-      pluralDisplayName: "publishingOrganism",
+      apiName: "disclosingOrganism",
+      displayName: "disclosingOrganism",
+      pluralDisplayName: "disclosingOrganism",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kyoninkaRobotaxiPermitToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kyoninkaRobotaxiPermitGovernedRecords",
+      displayName: "kyoninkaRobotaxiPermitGovernedRecords",
+      pluralDisplayName: "kyoninkaRobotaxiPermitGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRobotaxiOrganism,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kyoninkaRobotaxiPermitToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kyoninkaRobotaxiPermitDomainItems",
+      displayName: "kyoninkaRobotaxiPermitDomainItems",
+      pluralDisplayName: "kyoninkaRobotaxiPermitDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRobotaxiOrganism,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionIssuePermit = defineCreateObjectAction({
   objectType: objKyoninkaPermit,
   apiName: "issue-permit",
   displayName: "Issue Permit",
-  description: "Issue a new cross-jurisdiction permit for the robotaxi organism, recording the issuing authority and validity period.",
+  description: "Issue a new statutory permit for a robotaxi organism, validating all prerequisite filings and safety conditions.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    permitCode: reqStr(),
-    jurisdiction: reqStr(),
-    issuedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSubmitStatutoryFiling = defineCreateObjectAction({
-  objectType: objStatutoryFiling,
-  apiName: "submit-statutory-filing",
-  displayName: "Submit Statutory Filing",
-  description: "Submit a regulatory filing against an existing permit, initiating the review process.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    filingType: reqStr(),
-    submittedAt: reqTs(),
-    reviewStatus: reqStr(),
+    permitNumber: reqStr(),
+    issuingAuthority: reqStr(),
+    validFrom: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,13 +468,13 @@ export const actionApproveDeploymentProcedure = defineCreateObjectAction({
   objectType: objDeploymentProcedure,
   apiName: "approve-deployment-procedure",
   displayName: "Approve Deployment Procedure",
-  description: "Approve a deployment procedure for execution, verifying all required permits are active.",
+  description: "Approve a deployment procedure for execution, transitioning it from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    procedureName: reqStr(),
-    targetPhase: reqStr(),
+    procedureVersion: reqStr(),
     requiredPermits: reqInt(),
+    estimatedDurationHours: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -396,17 +483,17 @@ export const actionApproveDeploymentProcedure = defineCreateObjectAction({
   },
 });
 
-export const actionActivateSafetyGovernor = defineCreateObjectAction({
-  objectType: objSafetyGovernor,
-  apiName: "activate-safety-governor",
-  displayName: "Activate Safety Governor",
-  description: "Activate or re-activate the SafetyGovernor to begin enforcing statutory conditions on the organism.",
+export const actionSubmitStatutoryFiling = defineCreateObjectAction({
+  objectType: objStatutoryFiling,
+  apiName: "submit-statutory-filing",
+  displayName: "Submit Statutory Filing",
+  description: "Submit a regulatory filing to the appropriate government authority with supporting documentation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    governorName: reqStr(),
-    enforcedRules: reqInt(),
-    lastAuditAt: reqTs(),
+    filingType: reqStr(),
+    submissionTimestamp: reqTs(),
+    reviewStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +506,32 @@ export const actionPublishTransparencyRecord = defineCreateObjectAction({
   objectType: objSocialPublication,
   apiName: "publish-transparency-record",
   displayName: "Publish Transparency Record",
-  description: "Publish a transparency record via the AT Protocol surface, linking it to the robotaxi organism.",
+  description: "Publish a transparency record via the AT Protocol to disclose operational and compliance status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     publicationUri: reqStr(),
-    publishedAt: reqTs(),
-    contentHash: reqStr(),
+    transparencyLevel: reqStr(),
+    publishedTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionActivateSafetyGovernor = defineCreateObjectAction({
+  objectType: objSafetyGovernor,
+  apiName: "activate-safety-governor",
+  displayName: "Activate Safety Governor",
+  description: "Activate real-time safety monitoring for a robotaxi organism with configured intervention thresholds.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    governorLevel: reqStr(),
+    monitoringEnabled: reqBool(),
+    interventionThreshold: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
